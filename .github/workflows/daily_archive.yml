@@ -1,0 +1,33 @@
+name: Daily Derivatives Data Archive
+
+on:
+  schedule:
+    - cron: "15 1 * * *" # 01:15 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fetcher dependencies
+        run: pip install pandas requests
+      - name: Fetch and append daily snapshots
+        run: python scripts/08_archive_daily.py
+      - name: Commit updated archive if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/archive/
+          if git diff --staged --quiet; then
+            echo "No new archive rows to commit."
+          else
+            git commit -m "data: daily funding and liquidation archive $(date -u +%Y-%m-%d)"
+            git push
+          fi
