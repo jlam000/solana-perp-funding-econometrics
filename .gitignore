@@ -1,0 +1,12 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private notes, working drafts, and intermediate HTML
+_private/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
