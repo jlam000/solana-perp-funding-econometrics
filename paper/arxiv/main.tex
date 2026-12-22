@@ -7,7 +7,9 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
 
 \title{\textbf{Funding-Rate Dispersion and Basis Dynamics Across Centralised and On-Chain Perpetual Futures: Evidence from Solana}}
 \author{Dr.\ Tsz Leung Lam \\ \small Independent Researcher, Hong Kong \\ \small Replication Archive: \url{https://github.com/jlam000/solana-perp-funding-econometrics}}
@@ -18,38 +20,27 @@
 
 \begin{abstract}
 We investigate whether Solana's on-chain perpetual futures venues price funding independently of centralised exchanges (CEXs) or passively inherit CEX funding with a lag, and whether cross-venue funding dispersion constitutes a compensable risk premium or transient noise. Using a period-normalised panel of 8-hour centralised funding rates (Binance, Bybit, OKX; up to $N = 1{,}000$ settlements, January--December 2026) and hourly on-chain funding rates from Drift Protocol (\texttt{SOL-PERP} via the Velocity Data API; $N = 711$ hours, November--December 2026), we test four pre-registered hypotheses. First (\textbf{H1}), over 89 aligned 8-hour settlements, Drift exhibits a statistically significant unconditional funding premium of $+6.77\%$ p.a. over the CEX composite ($t = 3.486$, $p = 7.67 \times 10^{-4}$), and the Drift--CEX spread mean-reverts rapidly with an error-correction speed of $\lambda = -0.5270$ (Newey-West HAC SE $= 0.1326$, $p = 0.0001$), implying a half-life of \textbf{7.4 hours} (\textbf{11.8 hours} when using 8-hour-averaged Drift rates, $\lambda = -0.3746$, $p = 1.27 \times 10^{-5}$). However, bidirectional Granger causality tests are insignificant at the 8-hour sampling frequency ($p = 0.4268$ for CEX $\to$ Drift; $p = 0.7108$ for Drift $\to$ CEX). Second (\textbf{H2}), centralised cross-venue dispersion ($|\text{Binance} - \text{Bybit}|$, $N = 979$) averages $4.93\%$ p.a. (median $3.66\%$ p.a.), is strongly stationary (ADF $= -10.80$, $p = 2.06 \times 10^{-19}$) with moderate persistence ($\phi = 0.2885$, HAC SE $= 0.0707$), and increases significantly with 7-day realised volatility ($\beta_{\text{RV}} = 0.0407$, HAC SE $= 0.0191$, $p = 0.0335$). That volatility sensitivity does not hold in the shorter 93-day $|\text{Binance} - \text{OKX}|$ subsample ($p = 0.6290$), and open-interest concentration (HHI) enters with a negative coefficient ($\beta_{\text{HHI}} = -0.4845$, $p = 0.0015$) over the 30-day overlapping OI window, contradicting our pre-registered prediction. Economic-significance analysis demonstrates that $4.93\%$ p.a. ($\approx 1.35\text{ bps/day}$) requires $7.4$ days of uninterrupted spread persistence to break even on conservative $10\text{ bps}$ two-leg taker fees, confirming that CEX funding dispersion is transient noise for taker execution. Third (\textbf{H3}), cointegration with CME SOL futures remains \textbf{untested} because historical CME settlement prices are unavailable via public REST. Fourth (\textbf{H4}), applying a pre-registered threshold ($\ge 10$ liquidations/hour) to 530 on-chain Drift liquidation events identifies six cascade hours, characterised by strictly negative 1-hour returns (mean $-1.274\%$ vs. $-0.020\%$ in non-cascade hours, Mann-Whitney $p = 7.59 \times 10^{-6}$) and widened mark-oracle basis ($17.18\text{ bps}$ vs. $5.00\text{ bps}$, $p = 8.65 \times 10^{-8}$), though cross-venue propagation speed relative to CEXs cannot be tested without tick-level CEX liquidation timestamps.
-
-\textbf{JEL Classification:} G12, G13, G14 \textbf{Keywords:} Perpetual futures, funding rates, Solana, Drift Protocol, market microstructure, liquidation cascades, basis trading \textbf{Replication Code \& Data:} \texttt{https://github.com/jlam000/solana-perp-funding-econometrics}
-
-\emph{Disclaimer: The views and analysis in this paper are solely those of the author in an independent research capacity and do not represent those of any current or former employer.}
 \end{abstract}
 
 \noindent\textbf{JEL Classification:} G12, G13, G14 \quad \textbf{arXiv Suggested Archive:} \texttt{q-fin.TR, q-fin.EC} \\
-\noindent\textbf{Keywords:} Crypto Derivatives, Market Microstructure, Econometrics
+\noindent\textbf{Keywords:} Perpetual futures, funding rates, Solana, Drift Protocol, market microstructure, liquidation cascades, basis trading
 \vspace{0.5em}
 \hrule
 \vspace{0.8em}
 
-\section*{1. Introduction}
+\section{Introduction}
 
 Perpetual futures contracts have no expiration date. Instead of converging to spot at maturity through physical or cash settlement, perpetuals anchor their mark price to an underlying spot index through periodic funding payments exchanged between long and short position holders. In economic substance, perpetual funding rates perform the exact function of overnight repo rates, FX forward points, and cross-currency basis swaps in traditional fixed-income, currencies, and commodities (FICC) markets: they clear imbalances in leveraged directional demand across fragmented balance sheets.
 
 This paper examines whether Solana's on-chain perpetual futures ecosystem prices that funding leg independently of centralised exchanges (CEXs), or whether on-chain venues passively inherit CEX funding rates with an execution or oracle lag---and whether the resulting cross-venue spread represents a compensable risk premium or transient microstructure noise.
 
-\subsection*{1.1 Rationale and Research Design Context}
+\subsection{Contributions and Institutional Scope}
 
-The design choices in this paper reflect a deliberate professional context that should be stated plainly rather than implied. The author is a derivatives professional based in Hong Kong with years of experience in FICC derivatives (rates, FX, and credit) sales and trading at a bank, holding a completed Doctor of Business Administration (DBA), and executing a staged transition toward crypto derivatives and proprietary trading. Four considerations motivate this specific study:
+Evaluating perpetual funding dynamics across centralized exchanges (CEXs) and decentralized on-chain orderbooks requires reconciling three structural frictions before empirical estimation. First, \textbf{settlement cadence \& unit heterogeneity}: centralized venues settle dimensionless perpetual funding rates every 8 hours, whereas Solana's Drift Protocol settles hourly funding in quote-currency (\texttt{USDC}) per unit of base collateral, requiring explicit normalization against trailing oracle TWAP prices before cross-venue parity tests. Second, \textbf{net-of-fee economic significance}: statistical arbitrage between CEXs cannot be assessed on raw basis alone, as four-leg taker execution fees (typically 10 bps round-trip) establish a sharp persistence threshold below which observed dispersion constitutes transient order-flow noise rather than tradable alpha. Third, \textbf{clustered tail liquidation dislocations}: high-throughput on-chain clearing reveals how bankruptcy resolutions and perp liquidations cluster during abrupt spot drawdowns, widening mark-oracle funding deviations. This study addresses all three dimensions within a fully reproducible, pre-registered econometric pipeline.
 
-\begin{enumerate}
-\item \textbf{Transferable economic edge:} Basis trading, funding carry, initial/maintenance margin architecture, and forced liquidation mechanics are the substance of crypto derivatives. While smart-contract settlement and on-chain blockspace replace prime-brokerage clearinghouses, the arbitrage bounds and balance-sheet constraints are structurally identical to traditional derivatives desks.
-\item \textbf{Why Solana:} Unlike most Layer-1 blockchains where derivatives activity is either dormant or purely off-chain, Solana hosts active on-chain perpetual futures protocols---most notably Drift Protocol and Jupiter Perps---alongside deep centralised SOL markets on Binance, Bybit, and OKX. This makes a CEX-versus-on-chain comparison an empirical question answerable with public data rather than rhetoric.
-\item \textbf{Pre-registered rigour over directional thesis:} This paper is not a bullish thesis on SOL. It is an empirical microstructure instrument built around pre-registered hypotheses, replicable public-data scripts, and explicit reporting of null, negative, and untested results.
-\item \textbf{Operational forcing function:} Evaluating cross-venue funding requires reconciling settlement conventions, oracle TWAPs, quote-versus-percentage funding units, and liquidation instructions---precisely the institutional plumbing that differentiates practitioners from tourists.
-\end{enumerate}
+\section{Institutional Plumbing and Literature Review}
 
-\section*{2. Institutional Plumbing and Literature Review}
-
-\subsection*{2.1 Centralised vs. On-Chain Funding Architecture}
+\subsection{Centralised vs. On-Chain Funding Architecture}
 
 Comparing perpetual funding rates across CEXs and Solana on-chain venues requires careful attention to two institutional details that, if mishandled, silently corrupt empirical estimates:
 
@@ -67,7 +58,7 @@ r_{\text{ann}} = r_{\text{period}} \times \text{periods\_per\_day} \times 365.
 
 The empirical investigation was initially motivated by a single live cross-venue snapshot on 2026-12-17 at 23:20 HKT (SOL index $\approx$ \$57.40), where Binance \texttt{SOLUSDT} quoted $10.95\%$ p.a. ($0.010000\%$/8h), OKX \texttt{SOL-USDT-SWAP} quoted $8.69\%$ p.a. ($0.007936\%$/8h), and Bybit \texttt{SOLUSDT} quoted $8.10\%$ p.a. ($0.007401\%$/8h)---a $2.85\%$ p.a. Binance--Bybit spread on the same underlying asset in the same hour. As noted in our pre-registration, a single snapshot is not a finding; extending that snapshot into a multi-venue time series is the empirical task of this paper.
 
-\subsection*{2.2 Literature Review and the Remaining Gap}
+\subsection{Literature Review and the Remaining Gap}
 
 The academic literature on cryptocurrency perpetual futures spans three core areas:
 
@@ -79,9 +70,9 @@ The academic literature on cryptocurrency perpetual futures spans three core are
 
 \textbf{The gap that remains undone:} While the existence of a \emph{"Solana CEX-versus-DEX spread tape"} establishes that price spreads across Solana venues are observable, \textbf{formal funding-rate and basis econometrics on Solana's on-chain perpetuals remain undone}. Specifically, existing work has not (i) quantified the error-correction speed and half-life of on-chain SOL funding relative to CEX composites after exact unit and period normalisation, (ii) tested whether cross-venue funding dispersion is persistent and driven by realised volatility and open-interest concentration, or (iii) examined hourly liquidation-cascade clustering and mark-oracle basis dislocations using on-chain Drift liquidation records.
 
-\section*{3. Data and Coverage}
+\section{Data and Coverage}
 
-\subsection*{3.1 Data Sources and Extraction}
+\subsection{Data Sources and Extraction}
 
 All datasets were collected on 2026-12-17 directly from public, unauthenticated REST endpoints (no API keys or paid aggregators). Table 1 reports exact coverage, sampling frequencies, observation counts, and gap audits.
 
@@ -106,7 +97,7 @@ Venue / Series & Type & Source Endpoint & Freq & Sample Window (UTC) & Actual / 
 \end{tabular}}
 \end{table}
 
-\subsection*{3.2 Endpoint Resolution, Exclusions, and Gap Audit}
+\subsection{Endpoint Resolution, Exclusions, and Gap Audit}
 
 \begin{itemize}
 \item \textbf{Drift Data API resolution:} The legacy hostname \texttt{data.api.drift.trade} does not resolve via DNS. Consulting Drift's current documentation stack confirmed that historical funding and liquidation records are served by \texttt{data.velocity.exchange} (\texttt{limit=750} maximum per page). Across the 744 hours between \texttt{2026-11-16 16:00} and \texttt{2026-12-17 15:00} UTC, 711 hourly \texttt{FundingRateRecord} entries are present and 33 hours are missing (95.6\% coverage), reflecting hours when on-chain funding crank instructions did not emit a record (notably following the November 25 liquidation/bankruptcy spike).
@@ -116,7 +107,7 @@ Venue / Series & Type & Source Endpoint & Freq & Sample Window (UTC) & Actual / 
 \item \textbf{Survivorship bias caveat:} Several Solana perpetual venues have launched, rebranded, or ceased operations over 2022--2026; our on-chain panel reflects the surviving primary orderbook/vAMM venue (Drift/Velocity) and should not be extrapolated to defunct protocols without survival adjustment.
 \end{itemize}
 
-\subsection*{3.3 Descriptive Statistics}
+\subsection{Descriptive Statistics}
 
 Table 2 summarises annualised funding rates across all four venues in \texttt{data/processed/tidy\_panel.csv}.
 
@@ -145,11 +136,11 @@ Over the full January--December 2026 sample, CEX funding averages near zero (Bin
 \caption{Figure 1: Centralised and On-Chain SOL Perpetual Annualised Funding Rates}
 \end{figure}
 
-\section*{4. Pre-Registered Hypotheses and Econometric Methodology}
+\section{Pre-Registered Hypotheses and Econometric Methodology}
 
 All four hypotheses were pre-registered prior to empirical estimation. Following our Option A scope protocol, \textbf{H1 and H2} form the core funding-rate econometric tests, \textbf{H3} is retained and documented as untested due to public data unavailability, and \textbf{H4} is evaluated as an on-chain liquidation-cascade event study on Drift.
 
-\subsection*{4.1 H1: On-Chain vs. CEX Lead-Lag and Mean Reversion}
+\subsection{H1: On-Chain vs. CEX Lead-Lag and Mean Reversion}
 
 Let $r_{t}^{\text{CEX}}$ denote the equal-weighted mean annualised funding rate across Binance, Bybit, and OKX at 8-hour settlement timestamp $t \in \{00:00, 08:00, 16:00\text{ UTC}\}$, and let $r_{t}^{\text{Drift}}$ denote Drift's annualised hourly funding rate aligned to the same 8-hour timestamps ($N = 89$ overlapping observations, 2026-11-16 to 2026-12-17). We define the cross-venue spread as:
 
@@ -171,7 +162,7 @@ We estimate:
 
 estimated via OLS with Newey-West heteroskedasticity- and autocorrelation-consistent (HAC) standard errors (\texttt{maxlags = 3}). The implied half-life is $t_{1/2} = -\ln(2) / \ln(1 + \lambda)$ periods ($\times 8$ hours). As a robustness check against intra-8-hour timing effects, we re-estimate the ECM using the \textbf{8-hour arithmetic mean} of Drift's hourly rates ($N = 90$). We also estimate a bivariate VAR(1) on $[r_{t}^{\text{Drift}}, r_{t}^{\text{CEX}}]'$ to trace the orthogonalised impulse response.
 
-\subsection*{4.2 H2: Cross-Venue Dispersion Persistence and Drivers}
+\subsection{H2: Cross-Venue Dispersion Persistence and Drivers}
 
 Over the long CEX sample ($N = 979$ after 21-period volatility burn-in), we measure cross-venue funding dispersion as:
 
@@ -187,17 +178,17 @@ We test stationarity via Augmented Dickey-Fuller (ADF) and persistence via an AR
 
 which averages $0.5350$ (range $0.5112$--$0.5697$, std $0.0197$). For robustness, we repeat the persistence and volatility regressions on $|\text{Binance} - \text{OKX}|$ ($N = 280$) and on the 4-venue cross-sectional standard deviation including Drift ($N = 89$).
 
-\subsection*{4.3 H3: CME SOL Futures Basis Cointegration}
+\subsection{H3: CME SOL Futures Basis Cointegration}
 
 Pre-registered as Engle-Granger / Johansen cointegration between CME SOL futures basis and perpetual funding spread. Retained in pre-registration; \textbf{untested} due to lack of historical CME settlement prices on public REST.
 
-\subsection*{4.4 H4: On-Chain Liquidation Cascades}
+\subsection{H4: On-Chain Liquidation Cascades}
 
 We pre-register a cascade-identification rule prior to inspecting the liquidation timestamps: \textbf{any 1-hour UTC bucket on Drift Protocol with $\ge 10$ liquidation events is classified as a cascade hour.} We evaluate hourly 1-hour log returns ($r_{1h} = \ln(\text{oracle}_t / \text{oracle}_{t-1})$) and absolute mark-oracle basis ($|\text{mark}_t - \text{oracle}_t| / \text{oracle}_t \times 10{,}000\text{ bps}$) during cascade hours versus non-cascade hours using one-sided Mann-Whitney $U$ tests.
 
-\section*{5. Empirical Results}
+\section{Empirical Results}
 
-\subsection*{5.1 H1: On-Chain Funding Mean-Reverts Rapidly Despite Zero 8-Hour Granger Causality}
+\subsection{H1: On-Chain Funding Mean-Reverts Rapidly Despite Zero 8-Hour Granger Causality}
 
 Over the 89 aligned 8-hour observations (\texttt{2026-11-16 16:00} to \texttt{2026-12-17 08:00} UTC), Drift's aligned funding rate averages $7.38\%$ p.a. (std $18.35\%$) versus $0.61\%$ p.a. (std $6.91\%$) for the CEX composite. The resulting spread $S_t = \text{Drift}_t - \text{CEX\_mean}_t$ has a positive mean of \textbf{$+6.77\%$ p.a.} (median $+8.88\%$ p.a., std $18.32\%$, min $-68.98\%$, max $+46.26\%$), significantly different from zero ($t = 3.486$, $p = 7.67 \times 10^{-4}$), and is stationary (ADF $= -3.8933$, $p = 0.0021$).
 
@@ -233,7 +224,7 @@ In a bivariate VAR(1) on $[r_{t}^{\text{Drift}}, r_{t}^{\text{CEX}}]'$, the coef
 \caption{Figure 2: Drift--CEX Funding Spread and Lead-Lag Cross-Correlation}
 \end{figure}
 
-\subsection*{5.2 H2: Cross-Venue Dispersion is Stationary, Moderately Persistent, and Volatility-Sensitive in the Full Sample}
+\subsection{H2: Cross-Venue Dispersion is Stationary, Moderately Persistent, and Volatility-Sensitive in the Full Sample}
 
 Across $N = 979$ 8-hour settlements (\texttt{2026-01-25} to \texttt{2026-12-17}), absolute Binance--Bybit funding dispersion averages \textbf{$4.93\%$ p.a.} (median $3.66\%$ p.a.). Table 4 summarises the persistence and driver regressions.
 
@@ -272,11 +263,11 @@ Daily OI Sample ($N=30$ days) & $\beta_{\text{HHI}}$ ($\text{HHI}_t$) & $-0.4845
 \caption{Figure 3: CEX Funding Dispersion vs. 7-Day Realised Volatility}
 \end{figure}
 
-\subsection*{5.3 H3: CME SOL Futures Basis Cointegration (Untested)}
+\subsection{H3: CME SOL Futures Basis Cointegration (Untested)}
 
 Yahoo Finance (\texttt{SOL=F}) returned only a single observation (\texttt{2026-12-17}). Because no public, unauthenticated REST endpoint provides historical CME Solana futures daily settlements, \textbf{H3 is untested}. Evaluating whether CME basis and perpetual funding share a single stochastic carry factor requires licensed CME DataMine or institutional futures data.
 
-\subsection*{5.4 H4: On-Chain Liquidation Cascades on Drift}
+\subsection{H4: On-Chain Liquidation Cascades on Drift}
 
 Across the 530 liquidation records observed on Drift (\texttt{2026-11-25} to \texttt{2026-12-16}, spanning 125 unique liquidated user accounts), events break down into \texttt{spotBankruptcy} ($251$), \texttt{liquidatePerp} ($162$), and \texttt{liquidateSpot} ($117$). Conditional on an hour having at least one liquidation ($26$ active hours), hourly counts average $20.38$ (median $3.0$, 95th percentile $88.0$, max $251$). Applying our pre-registered rule ($\ge 10$ liquidations/hour) identifies \textbf{6 cascade hours} (Table 5).
 
@@ -312,7 +303,7 @@ Two microstructure facts emerge from Table 5 and Figure 4:
 \caption{Figure 4: Drift Protocol SOL-PERP Hourly Liquidations and Oracle Price}
 \end{figure}
 
-\section*{6. Economic Significance: Net-of-Fees Breakeven}
+\section{Economic Significance: Net-of-Fees Breakeven}
 
 Statistical significance does not imply tradable alpha. We evaluate whether the observed cross-venue CEX funding dispersion ($4.93\%$ p.a. mean, $3.66\%$ p.a. median) survives transaction costs for a delta-neutral arbitrageur going long one perpetual and short another.
 
@@ -322,15 +313,15 @@ A $4.93\%$ p.a. annualised spread equals \textbf{$1.35\text{ bps/day}$} ($0.45\t
 \frac{10.0\text{ bps}}{1.35\text{ bps/day}} = \mathbf{7.4\text{ days}}
 \end{equation}
 
-of uninterrupted $4.93\%$ p.a. spread merely to break even on fees. Yet our AR(1) estimate ($\phi = 0.2885$) implies that $71\%$ of a dispersion shock decays within a single 8-hour settlement and $92\%$ decays within 16 hours. Consequently, \textbf{cross-venue CEX funding dispersion is transient noise for taker execution} and is only potentially monetisable by passive maker-rebate market makers or multi-week structural carry positions (such as Drift's $+6.77\%$ p.a. premium over CEXs, where a $10\text{ bps}$ round-trip fee clears in $5.4$ days---provided smart-contract and operational risk are priced separately).
+of uninterrupted $4.93\%$ p.a. spread merely to break even on fees. Yet our AR(1) estimate ($\phi = 0.2885$) implies that $71\%$ of a dispersion shock decays within a single 8-hour settlement and $92\%$ decays within 16 hours. Consequently, \textbf{cross-venue CEX funding dispersion is transient noise for taker execution}, becoming potentially monetisable only under maker-rebate execution (\texttt{0 bps} to \texttt{-1 bps} net fees, where passive limit posting captures spread mean-reversion across \texttt{16}--\texttt{24} hours without paying crossing costs) or in persistent structural carry positions (such as Drift's \texttt{+6.77\%} p.a. premium over CEXs, where a \texttt{10 bps} round-trip taker cost clears in \texttt{5.4} days---provided smart-contract and custody tail risks are priced separately).
 
-\section*{7. Discussion, Limitations, and Conclusion}
+\section{Discussion, Limitations, and Conclusion}
 
-\subsection*{7.1 Correlation vs. Causation}
+\subsection{Correlation vs. Causation}
 
 All lead-lag, ECM, and dispersion regressions in this paper establish statistical association and mean-reversion speed, not causal price-discovery leadership. Establishing whether CEX orderflow causally drives on-chain funding updates would require synchronised sub-second orderbook quotes, Pyth oracle-update timestamps, and Drift keeper-crank transaction slots to exploit exogenous network-congestion or oracle-latency instruments.
 
-\subsection*{7.2 Key Limitations}
+\subsection{Key Limitations}
 
 \begin{enumerate}
 \item \textbf{Short on-chain sample ($N = 711$ hours / $89$ aligned 8h settlements):} Sufficient for short-horizon mean-reversion estimation, but insufficient for low-frequency cointegration or regime-switching inference.
@@ -338,7 +329,7 @@ All lead-lag, ECM, and dispersion regressions in this paper establish statistica
 \item \textbf{Counterparty and operational risk:} As illustrated by historical protocol operational/key-management compromises on Solana, on-chain collateral carries non-zero tail custody risk that must be subtracted from any gross funding premium.
 \end{enumerate}
 
-\subsection*{7.3 Conclusion}
+\subsection{Conclusion}
 
 Using a clean, period- and unit-normalised dataset across Binance, Bybit, OKX, and Drift Protocol, we show that Solana's largest on-chain perpetual venue does not drift indefinitely from centralised funding: the Drift--CEX spread mean-reverts rapidly with a $7.4$- to $11.8$-hour half-life around a $+6.77\%$ p.a. premium, while CEX funding dispersion ($4.93\%$ p.a.) is stationary, rises modestly with realised volatility in the full sample, and decays far too rapidly to cover two-leg taker fees.
 
