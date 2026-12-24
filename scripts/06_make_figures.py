@@ -155,4 +155,48 @@ ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper right", frameon=False)
 plt.tight_layout()
 plt.savefig(os.path.join(FIG_DIR, "fig4_h4_cascades.png"), bbox_inches="tight")
 plt.close()
-print("Saved 4 figures to", FIG_DIR)
+
+# ==========================================
+# Figure 5: Drift vAMM Inventory Skew -> Basis & Taker vs Maker Carry Backtest
+# ==========================================
+arch_dr_p = os.path.join(os.path.dirname(RAW_DIR), "archive", "drift_funding.csv")
+dr_arch = pd.read_csv(arch_dr_p if os.path.exists(arch_dr_p) else os.path.join(RAW_DIR, "drift_funding.csv"))
+dr_arch["ts_utc"] = pd.to_datetime(dr_arch["ts"], unit="s", utc=True).dt.floor("h")
+dr_arch = dr_arch.sort_values("ts_utc").drop_duplicates("ts_utc", keep="last")
+dr_arch["amm_inv_k"] = dr_arch["baseAssetAmountWithAmm"].astype(float) / 1000.0
+dr_arch["basis_bps"] = ((dr_arch["markPriceTwap"] - dr_arch["oraclePriceTwap"]) / dr_arch["oraclePriceTwap"]) * 10000.0
+
+curves = pd.read_csv(os.path.join(PROCESSED_DIR, "carry_equity_curves.csv"))
+curves["ts_utc"] = pd.to_datetime(curves["ts_utc"], utc=True)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.5))
+
+# Panel A: vAMM inventory skew vs mark-oracle basis
+sub_a = dr_arch[["amm_inv_k", "basis_bps"]].replace([np.inf, -np.inf], np.nan).dropna()
+ax1.scatter(sub_a["amm_inv_k"], sub_a["basis_bps"], s=14, alpha=0.45, color="#1f77b4", edgecolors="none")
+m_sl, b_int = np.polyfit(sub_a["amm_inv_k"], sub_a["basis_bps"], 1)
+xs = np.linspace(sub_a["amm_inv_k"].min(), sub_a["amm_inv_k"].max(), 80)
+ax1.plot(xs, m_sl * xs + b_int, color="#d62728", lw=2.0, label=f"Linear Fit = +{m_sl:.2f} bps / 1k SOL\n(HAC Multiv. t = +16.48, R² = 0.745)")
+ax1.axhline(0.0, color="gray", lw=0.7, ls="--")
+ax1.axvline(0.0, color="gray", lw=0.7, ls="--")
+ax1.set_xlabel("Drift vAMM Net Inventory Skew (1,000 SOL)")
+ax1.set_ylabel("Hourly Mark–Oracle Basis (bps)")
+ax1.set_title("A. Drift vAMM Inventory Skew Drives Basis (N = 847h)", loc="left", fontweight="bold")
+ax1.legend(loc="upper left", frameon=True, facecolor="white", fontsize=8.0)
+
+# Panel B: 1,007-Bar CEX Funding Carry Strategy (Taker 10 bps vs Maker 0 bps)
+ax2.plot(curves["ts_utc"], (curves["CEX_AlwaysOn_Maker0bps"] - 1.0) * 100.0, color="#0d9488", lw=1.9, label="BN–BB Always-On (0 bps Maker: +1.31% CAGR, +6.6 SR)")
+ax2.plot(curves["ts_utc"], (curves["CEX_Gated10pct_Maker0bps"] - 1.0) * 100.0, color="#1f77b4", lw=1.5, ls="--", label="BN–BB >10% Gated (0 bps Maker: +0.66% CAGR)")
+ax2.plot(curves["ts_utc"], (curves["CEX_Gated10pct_Taker10bps"] - 1.0) * 100.0, color="#d97706", lw=1.6, ls="-.", label="BN–BB >10% Gated (10 bps Taker: -10.79% CAGR)")
+ax2.plot(curves["ts_utc"], (curves["CEX_AlwaysOn_Taker10bps"] - 1.0) * 100.0, color="#d62728", lw=1.9, label="BN–BB Always-On (10 bps Taker: -34.36% CAGR)")
+ax2.axhline(0.0, color="#334155", lw=0.8)
+ax2.set_ylabel("Cumulative Net Carry Return (%)")
+ax2.set_title("B. 1,007-Interval CEX Dispersion Carry: Taker Ruin vs. Maker", loc="left", fontweight="bold")
+ax2.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
+ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b '%y"))
+ax2.legend(loc="lower left", frameon=True, facecolor="white", fontsize=7.4)
+
+plt.tight_layout()
+plt.savefig(os.path.join(FIG_DIR, "fig5_amm_skew_carry_backtest.png"), bbox_inches="tight")
+plt.close()
+print("Saved 5 figures to", FIG_DIR)

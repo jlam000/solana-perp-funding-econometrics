@@ -8,6 +8,7 @@ SCRIPTS = [
     "scripts/03_econometrics.py",
     "scripts/04_robustness.py",
     "scripts/05_full_diagnostics.py",
+    "scripts/09_deepen_journal_analysis.py",
     "scripts/06_make_figures.py",
     "scripts/07_export_paper.py",
 ]

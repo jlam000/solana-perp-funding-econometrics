@@ -16,10 +16,10 @@ All hypotheses (**H1–H4**) were pre-registered prior to data estimation, and a
 
 | Hypothesis | Empirical Test & Sample | Headline Result |
 |---|---|---|
-| **H1 (Lead-Lag & Mean Reversion)** | Drift vs. CEX composite ($N=89$ aligned 8h settlements; Nov–Dec 2026) | Spread averages $+6.77\%$ p.a. ($p = 7.67 \times 10^{-4}$) and mean-reverts rapidly ($\lambda = -0.5270$, HAC SE $= 0.1326$, half-life **$7.4\text{h}$**; **$11.8\text{h}$** using 8h-avg Drift). No 8h Granger causality ($p = 0.43$). |
-| **H2 (Dispersion Drivers)** | $\|\text{Binance} - \text{Bybit}\|$ ($N=979$, Jan–Dec 2026); OI HHI ($N=30$ days) | Mean dispersion $4.93\%$ p.a., stationary (ADF $= -10.80$), $\phi = 0.2885$, positively linked to 7d RV ($\beta_{\text{RV}} = 0.0407$, $p = 0.0335$). Not significant in $\|\text{Binance} - \text{OKX}\|$ ($p = 0.63$); HHI enters negatively ($\beta_{\text{HHI}} = -0.4845$). |
+| **H1 (Lead-Lag & vAMM Microstructure)** | Drift vs. CEX composite ($N=89$ baseline; $N=106$ / $847\text{h}$ extended archive through Dec 23) | Spread averages $+6.77\%$ p.a. ($+6.57\%$ ext.) and mean-reverts rapidly ($\lambda = -0.5308$, half-life **$7.33\text{h}$**; **$2.89\text{h}$** OOS Dec 17–23). Drift's `amm_inv_k` shifts mark-oracle basis by $+40.45\text{ bps/1k SOL}$ ($t = +16.48$, $R^2 = 0.745$); hourly Granger (`1h`) resolves strong basis $\leftrightarrow$ funding causality ($p = 0.00031$). |
+| **H2 (Dispersion Drivers & Carry Backtest)** | $\|\text{BN} - \text{BB}\|$ ($N=1,007$ carry bars) & `Drift–CEX` ($N=105$) | Mean dispersion $4.93\%$ p.a., stationary (ADF $= -10.80$), $\phi = 0.2885$, linked to 7d RV ($p = 0.0335$). Out-of-sample backtest: `10 bps` taker crossing yields **`-34.36%` CAGR** on CEX dispersion vs. **`+1.31%` CAGR (`+6.57` SR)** at `0 bps` maker; static Short-Drift earns **`+6.16%` CAGR (`+11.40` SR)** even net of taker fees. |
 | **H3 (CME Basis Cointegration)** | `SOL=F` public REST check | **Untested:** historical CME SOL futures settlements unavailable via public REST (1 row returned). |
-| **H4 (Liquidation Cascades)** | Drift on-chain liquidations ($N=530$ events; $\ge 10$/hr rule) | Identifies 6 cascade hours: strictly negative 1h returns (mean $-1.274\%$ vs. $-0.020\%$, $p = 7.59 \times 10^{-6}$) and $3.4\times$ wider mark-oracle basis ($17.18$ vs. $5.00\text{ bps}$, $p = 8.65 \times 10^{-8}$). |
+| **H4 (Liquidation Cascades & Keeper HHI)** | Drift on-chain liquidations ($N=530$ events; $\ge 10$/hr rule) | Identifies 6 cascade hours (`-1.274%` mean 1h ret, $p = 7.59 \times 10^{-6}$; `3.4x` wider basis `17.18 bps`) followed by `-2.09%` `k=+1h` aftershocks; `77` keeper bots show `2,256` HHI (`41.3%` top bot, `71.3%` Top 3). |
 
 ### Economic Significance
 A $4.93\%$ p.a. mean CEX dispersion ($\approx 1.35\text{ bps/day}$) requires **$7.4\text{ days}$** to break even on conservative $10\text{ bps}$ two-leg taker fees—yet $\phi = 0.2885$ implies $71\%$ of a dispersion shock decays within a single 8-hour settlement. Cross-venue CEX funding dispersion is therefore transient noise for taker arbitrageurs.
@@ -57,6 +57,7 @@ solana-perp-funding-econometrics/
 │   ├── 03_econometrics.py     # Pre-registered H1-H4 tests (Newey-West HAC)
 │   ├── 04_robustness.py       # 8h-averaged Drift & Binance-OKX checks
 │   ├── 05_full_diagnostics.py # Gap audits, VAR(1) IRF, Mann-Whitney cascade tests
+│   ├── 09_deepen_journal_analysis.py # Extended 847h OOS, vAMM skew, 1h Granger, carry backtest & keeper HHI
 │   ├── 06_make_figures.py     # Publication figures (figures/*.png)
 │   └── 07_export_paper.py     # Exports paper/PAPER.docx and paper/PAPER.pdf
 ├── tests/

@@ -54,3 +54,23 @@ def test_drift_quote_oracle_scaling():
     matched = drift[pd.to_datetime(drift["timestamp"], utc=True) == ts]
     assert len(matched) == 1
     assert np.isclose(matched["funding_rate"].iloc[0], expected_1h, rtol=1e-6)
+
+
+def test_deepened_journal_tables_and_figures():
+    tab_dir = ROOT / "data" / "tables"
+    t6 = pd.read_csv(tab_dir / "table6_archive_oos_amm_inventory.csv")
+    inv_b = t6[t6["spec"].str.contains("Contemp. Mark-Oracle Basis.*amm_inv_k", regex=True)].iloc[0]
+    assert inv_b["p_val"] < 1e-30 and inv_b["n_obs"] >= 800
+
+    t7 = pd.read_csv(tab_dir / "table7_intraday_settlement_clock.csv")
+    hg = t7[(t7["panel"] == "Hourly_Granger_Causality") & (t7["tau_or_relation"].str.contains("basis_bps -> ann"))]
+    assert (hg["t_or_p"] < 0.005).any()
+
+    t8 = pd.read_csv(tab_dir / "table8_carry_arbitrage_backtest.csv").set_index("strategy")
+    assert t8.loc["CEX BN-BB Always-On Carry (10 bps Taker)", "cagr_pct"] < -10.0
+    assert t8.loc["Drift-CEX Static Short-Drift (10 bps Taker)", "sharpe"] > 5.0
+
+    t9 = pd.read_csv(tab_dir / "table9_liquidation_severity_bots.csv")
+    kh = t9[t9["panel"] == "Keeper_Bot_Concentration"].iloc[0]
+    assert kh["margin_freed_or_t"] > 1500.0
+    assert (ROOT / "figures" / "fig5_amm_skew_carry_backtest.png").exists()

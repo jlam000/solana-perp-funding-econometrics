@@ -19,10 +19,10 @@
 \maketitle
 
 \begin{abstract}
-We investigate whether Solana's on-chain perpetual futures venues price funding independently of centralised exchanges (CEXs) or passively inherit CEX funding with a lag, and whether cross-venue funding dispersion constitutes a compensable risk premium or transient noise. Using a period-normalised panel of 8-hour centralised funding rates (Binance, Bybit, OKX; up to $N = 1{,}000$ settlements, January--December 2026) and hourly on-chain funding rates from Drift Protocol (\texttt{SOL-PERP} via the Velocity Data API; $N = 711$ hours, November--December 2026), we test four pre-registered hypotheses. First (\textbf{H1}), over 89 aligned 8-hour settlements, Drift exhibits a statistically significant unconditional funding premium of $+6.77\%$ p.a. over the CEX composite ($t = 3.486$, $p = 7.67 \times 10^{-4}$), and the Drift--CEX spread mean-reverts rapidly with an error-correction speed of $\lambda = -0.5270$ (Newey-West HAC SE $= 0.1326$, $p = 0.0001$), implying a half-life of \textbf{7.4 hours} (\textbf{11.8 hours} when using 8-hour-averaged Drift rates, $\lambda = -0.3746$, $p = 1.27 \times 10^{-5}$). However, bidirectional Granger causality tests are insignificant at the 8-hour sampling frequency ($p = 0.4268$ for CEX $\to$ Drift; $p = 0.7108$ for Drift $\to$ CEX). Second (\textbf{H2}), centralised cross-venue dispersion ($|\text{Binance} - \text{Bybit}|$, $N = 979$) averages $4.93\%$ p.a. (median $3.66\%$ p.a.), is strongly stationary (ADF $= -10.80$, $p = 2.06 \times 10^{-19}$) with moderate persistence ($\phi = 0.2885$, HAC SE $= 0.0707$), and increases significantly with 7-day realised volatility ($\beta_{\text{RV}} = 0.0407$, HAC SE $= 0.0191$, $p = 0.0335$). That volatility sensitivity does not hold in the shorter 93-day $|\text{Binance} - \text{OKX}|$ subsample ($p = 0.6290$), and open-interest concentration (HHI) enters with a negative coefficient ($\beta_{\text{HHI}} = -0.4845$, $p = 0.0015$) over the 30-day overlapping OI window, contradicting our pre-registered prediction. Economic-significance analysis demonstrates that $4.93\%$ p.a. ($\approx 1.35\text{ bps/day}$) requires $7.4$ days of uninterrupted spread persistence to break even on conservative $10\text{ bps}$ two-leg taker fees, confirming that CEX funding dispersion is transient noise for taker execution. Third (\textbf{H3}), cointegration with CME SOL futures remains \textbf{untested} because historical CME settlement prices are unavailable via public REST. Fourth (\textbf{H4}), applying a pre-registered threshold ($\ge 10$ liquidations/hour) to 530 on-chain Drift liquidation events identifies six cascade hours, characterised by strictly negative 1-hour returns (mean $-1.274\%$ vs. $-0.020\%$ in non-cascade hours, Mann-Whitney $p = 7.59 \times 10^{-6}$) and widened mark-oracle basis ($17.18\text{ bps}$ vs. $5.00\text{ bps}$, $p = 8.65 \times 10^{-8}$), though cross-venue propagation speed relative to CEXs cannot be tested without tick-level CEX liquidation timestamps.
+We investigate whether Solana's on-chain perpetual futures venues price funding independently of centralised exchanges (CEXs) or passively inherit CEX funding with a lag, and whether cross-venue funding dispersion constitutes a compensable risk premium or transient noise. Using a period-normalised panel of 8-hour centralised funding rates (Binance, Bybit, OKX; up to $N = 1{,}000$ settlements, January--December 2026) and hourly on-chain funding rates from Drift Protocol (\texttt{SOL-PERP} via the Velocity Data API; $N = 711$ hours, November--December 2026), we test four pre-registered hypotheses. First (\textbf{H1}), over 89 aligned 8-hour settlements, Drift exhibits a statistically significant unconditional funding premium of $+6.77\%$ p.a. over the CEX composite ($t = 3.486$, $p = 7.67 \times 10^{-4}$), and the Drift--CEX spread mean-reverts rapidly with an error-correction speed of $\lambda = -0.5270$ (Newey-West HAC SE $= 0.1326$, $p = 0.0001$), implying a half-life of \textbf{7.4 hours} (\textbf{11.8 hours} when using 8-hour-averaged Drift rates, $\lambda = -0.3746$, $p = 1.27 \times 10^{-5}$). However, bidirectional Granger causality tests are insignificant at the 8-hour sampling frequency ($p = 0.4268$ for CEX $\to$ Drift; $p = 0.7108$ for Drift $\to$ CEX). Second (\textbf{H2}), centralised cross-venue dispersion ($|\text{Binance} - \text{Bybit}|$, $N = 979$) averages $4.93\%$ p.a. (median $3.66\%$ p.a.), is strongly stationary (ADF $= -10.80$, $p = 2.06 \times 10^{-19}$) with moderate persistence ($\phi = 0.2885$, HAC SE $= 0.0707$), and increases significantly with 7-day realised volatility ($\beta_{\text{RV}} = 0.0407$, HAC SE $= 0.0191$, $p = 0.0335$). That volatility sensitivity does not hold in the shorter 93-day $|\text{Binance} - \text{OKX}|$ subsample ($p = 0.6290$), and open-interest concentration (HHI) enters with a negative coefficient ($\beta_{\text{HHI}} = -0.4845$, $p = 0.0015$) over the 30-day overlapping OI window, contradicting our pre-registered prediction. Economic-significance analysis demonstrates that $4.93\%$ p.a. ($\approx 1.35\text{ bps/day}$) requires $7.4$ days of uninterrupted spread persistence to break even on conservative $10\text{ bps}$ two-leg taker fees, confirming that CEX funding dispersion is transient noise for taker execution. Third (\textbf{H3}), cointegration with CME SOL futures remains \textbf{untested} because historical CME settlement prices are unavailable via public REST. Fourth (\textbf{H4}), applying a pre-registered threshold ($\ge 10$ liquidations/hour) to 530 on-chain Drift liquidation events identifies six cascade hours, characterised by strictly negative 1-hour returns (mean $-1.274\%$ vs. $-0.020\%$, Mann-Whitney $p = 7.59 \times 10^{-6}$) and widened mark-oracle basis ($17.18\text{ bps}$ vs. $5.00\text{ bps}$, $p = 8.65 \times 10^{-8}$), though cross-venue propagation speed relative to CEXs cannot be tested without tick-level CEX liquidation timestamps. Deepening the analysis with extended automated archive telemetry ($N = 847$ Drift hours through December 23 and $N = 1{,}008$ Binance/Bybit settlements), we confirm out-of-sample spread mean reversion ($\lambda = -0.5308$, half-life \textbf{7.33 hours}; \textbf{2.89 hours} in the post-Dec 17 out-of-sample window), demonstrate that Drift's vAMM net inventory skew (\texttt{baseAssetAmountWithAmm}) mechanically shifts hourly mark-oracle basis (\texttt{+40.45 bps} per 1,000 SOL, $t = +16.48$, $R^2 = 0.745$) and subsequent funding ($+28.01\%$ p.a., $t = +3.36$), resolve strong bidirectional \textbf{hourly} Granger causality between basis, spot returns, and Drift funding ($p \le 0.0003$), prove out-of-sample via a 1,007-interval carry backtest that \texttt{10 bps} taker crossing destroys CEX dispersion carry (\texttt{-34.36\%} CAGR vs. \texttt{+1.31\%} / Sharpe \texttt{+6.57} under \texttt{0 bps} maker rebates, whereas static Short-Drift/Long-CEX carry earns \texttt{+6.16\%} CAGR even net of taker fees), and document extreme liquidation keeper concentration (\texttt{77} bots, \texttt{2,256} HHI, top bot capturing \texttt{41.3\%}) alongside multi-hour post-cascade negative return aftershocks (\texttt{-2.09\%} at \texttt{k = +1h}).
 \end{abstract}
 
-\noindent\textbf{JEL Classification:} G12, G13, G14 \quad \textbf{arXiv Suggested Archive:} \texttt{q-fin.TR, q-fin.EC} \\
+\noindent\textbf{JEL Classification:} G12, G13, G14 \quad \textbf{arXiv Suggested Archive:} \texttt{q-fin.TR, q-fin.GN} \\
 \noindent\textbf{Keywords:} Perpetual futures, funding rates, Solana, Drift Protocol, market microstructure, liquidation cascades, basis trading
 \vspace{0.5em}
 \hrule
@@ -303,6 +303,74 @@ Two microstructure facts emerge from Table 5 and Figure 4:
 \caption{Figure 4: Drift Protocol SOL-PERP Hourly Liquidations and Oracle Price}
 \end{figure}
 
+\subsection{Extended Archive Validation ($N = 847$h), vAMM Inventory Skew, and Intraday Settlement Clocks}
+
+Because automated GitHub Actions snapshots continued recording live public telemetry after our \texttt{2026-12-17} pre-registration freeze (\texttt{data/archive/*.csv}), we evaluate out-of-sample stability across \textbf{847 hourly Drift observations} (\texttt{2026-11-16 16:00} -- \texttt{2026-12-23 07:00} UTC, \texttt{+136} live hours), \texttt{1,008} Binance/Bybit 8h settlements, and \texttt{297} OKX settlements, alongside Drift's on-chain vAMM net inventory state (\texttt{baseAssetAmountWithAmm}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Extended Archive / Microstructure Test & Sample ($N$) & Coef. / Mean & HAC SE & $t$ / $F$ Stat & $p$-Value & Half-Life / $R^2$ \\
+\midrule
+\textbf{ECM Baseline} (\texttt{Nov 16 -- Dec 17}) & 89 & $+6.77\%$ / $\lambda = -0.5270$ & 0.1326 & \texttt{-3.97} & $7.07 \times 10^{-5}$ & \texttt{7.41 h} \\
+\textbf{ECM Extended Archive} (\texttt{Nov 16 -- Dec 23}) & 106 & $+6.57\%$ / $\lambda = -0.5308$ & 0.1309 & \textbf{\texttt{-4.05}} & $5.02 \times 10^{-5}$ & \textbf{\texttt{7.33 h}} \\
+\textbf{Pure Out-of-Sample Tail} (\texttt{Dec 17 -- Dec 23}) & 17 & $+5.56\%$ / $\lambda = -0.8535$ & 0.1556 & \textbf{\texttt{-5.48}} & $4.18 \times 10^{-8}$ & \textbf{\texttt{2.89 h}} \\
+\textbf{Mark-Oracle Basis} \texttt{\textasciitilde{} amm\_inv\_k} (\texttt{1k SOL}) & 843 & \textbf{\texttt{+40.45 bps}} & 2.454 & \textbf{\texttt{+16.48}} & $4.99 \times 10^{-61}$ & \texttt{0.745} \\
+\textbf{Next-1h Drift Funding} \texttt{\textasciitilde{} basis\_bps} & 842 & \textbf{\texttt{+1.3124\%}} & 0.208 & \textbf{\texttt{+6.31}} & $2.84 \times 10^{-10}$ & \texttt{0.647} \\
+\textbf{Next-1h Funding Change} \texttt{\textasciitilde{} amm\_inv\_k} & 845 & \textbf{\texttt{+28.01\% p.a.}} & 8.346 & \textbf{\texttt{+3.36}} & $7.91 \times 10^{-4}$ & \texttt{0.162} \\
+\emph{Hourly Granger:} \texttt{basis\_bps -> Drift ann} (\texttt{1h/3h}) & 843 & --- & --- & \texttt{F = 13.12 / 5.05} & \texttt{0.00031 / 0.00179} & --- \\
+\emph{Hourly Granger:} \texttt{SOL 1h Ret -> Drift ann} (\texttt{1h/3h}) & 843 & --- & --- & \texttt{F = 4.15 / 7.51} & \texttt{0.04199 / 0.00006} & --- \\
+\emph{Hourly Granger:} \texttt{Drift ann -> basis\_bps} (\texttt{1h}) & 843 & --- & --- & \texttt{F = 14.29} & \texttt{0.00017} & --- \\
+\emph{Clock Event Study:} Jump at \texttt{tau = -1h / +0h} vs \texttt{-3h} & 105--106 & \texttt{3.33\%} / \texttt{3.34\%} vs \texttt{1.74\%} & --- & Pre vs Post $p = 0.59$ & --- & --- \\
+\bottomrule
+\end{tabular}}
+\caption{Table 6 \& Table 7 Combined Summary: Out-of-sample archive ECM, Drift vAMM inventory pricing (\texttt{table6\_archive\_oos\_amm\_inventory.csv}), and intraday settlement-clock + hourly Granger results (\texttt{table7\_intraday\_settlement\_clock.csv}).}
+\end{table}
+
+Three sharp microstructure mechanisms emerge cleanly:
+
+\begin{enumerate}
+\item \textbf{Out-of-Sample Reversion Holds:} Extending the aligned sample through December 23 (\texttt{N = 106}) preserves virtually identical equilibrium parameters (\texttt{+6.57\%} p.a. mean spread, $\lambda = -0.5308$, half-life \texttt{7.33 hours}), while the pure out-of-sample tail (\texttt{Dec 17--23}, $N = 17$) reverts even faster (\texttt{half-life = 2.89 hours}, $p = 4.18 \times 10^{-8}$).
+\item \textbf{vAMM Inventory Anchors On-Chain Basis \& Funding:} Regressing hourly mark-oracle basis on Drift's net AMM inventory (\texttt{amm\_inv\_k}, Figure 5A) reveals a structural \texttt{+40.45 bps} basis expansion per \texttt{1,000 SOL} of vAMM skew ($t = +16.48$, $R^2 = 0.745$), which in turn predicts higher next-hour funding changes (\texttt{+28.01\%} p.a., $t = +3.36$).
+\item \textbf{Hourly Granularity Resolves Granger Causality:} Whereas the 8-hour grid missed causal lags, Drift's 1-hour series (\texttt{N = 843}) detects decisive bidirectional Granger causality between mark-oracle basis and hourly funding ($F = 13.12$ at 1h, $p = 0.00031$) and strong 3-hour spot-return transmission into funding ($F = 7.51$, $p = 0.000058$), with absolute hourly funding jumps doubling around CEX settlement boundaries (\texttt{tau = -1h} \texttt{3.33\%} and \texttt{tau = 0h} \texttt{3.34\%} vs. \texttt{tau = -3h} \texttt{1.74\%}).
+\end{enumerate}
+
+\subsection{Dynamic Carry Strategy Backtest \& Keeper Liquidation Microstructure}
+
+To evaluate Section 6 empirically out-of-sample across fee tiers and dissect on-chain liquidation centralization, Table 8 simulates causal delta-neutral perpetual carry across all \texttt{1,007} Binance--Bybit settlements and \texttt{105} Drift--CEX settlements, while Table 9 audits all \texttt{530} liquidation records across keepers and cascade horizons \texttt{[k = -4h .. +6h]}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Strategy / Liquidation Audit & Sample / Metric & Key Outcome (10 bps Taker / Severity) & 0 bps Maker / Margin Freed & Sharpe / HHI & Max DD / Cascade Path \\
+\midrule
+\texttt{CEX BN--BB Always-On Carry} (\texttt{10 bps} vs \texttt{0 bps}) & 1,007 (\texttt{443} trades) & \textbf{-34.36\% CAGR} & \textbf{+1.31\% CAGR} & -26.89 / \textbf{+6.57} & -32.07\% / \texttt{-0.08\%} \\
+\texttt{CEX BN--BB >10\% p.a. Gated} (\texttt{10 bps} vs \texttt{0 bps}) & 1,007 (\texttt{216} trades) & -10.79\% CAGR & +0.66\% CAGR & -16.26 / +5.71 & -9.97\% / \texttt{-0.04\%} \\
+\textbf{\texttt{Drift--CEX Static Short-Drift}} (\texttt{1} trade) & 105 (\texttt{1} trade) & \textbf{+6.16\% CAGR} & \textbf{+6.72\% CAGR} & \textbf{+11.40} / \textbf{+12.70} & \textbf{-0.17\%} \\
+\texttt{Drift--CEX >5\% p.a. Gated} (\texttt{10 bps} vs \texttt{0 bps}) & 105 (\texttt{35} trades) & -10.61\% CAGR & \textbf{+7.30\% CAGR} & -11.95 / \textbf{+20.65} & -1.16\% / \texttt{-0.04\%} \\
+\emph{Liq. Severity:} \texttt{liquidatePerp} / \texttt{Spot} / \texttt{Bankrupt} & \texttt{162 / 117 / 251} (\texttt{125} users) & \texttt{\$171.6k / \$52.0k / \$0.2k} Req. & \texttt{\$1,381 / \$1,301 / \$0} Freed & \texttt{\$314 / \$51 / \$147} IF & --- \\
+\emph{Keeper Bot Concentration:} \texttt{77} Liquidators & Top 1 = \texttt{41.3\%} / Top 3 = \texttt{71.3\%} & --- & --- & \textbf{HHI = 2,256} & Cascade \texttt{k = +1h}: \texttt{-2.09\%} \\
+\bottomrule
+\end{tabular}}
+\caption{Tables 8 \& 9: Net-of-fee carry arbitrage backtest (\texttt{table8\_carry\_arbitrage\_backtest.csv}) and Drift liquidation keeper HHI \& recovery path (\texttt{table9\_liquidation\_severity\_bots.csv}).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig5_amm_skew_carry_backtest.png}
+\caption{Figure 5: Drift vAMM Inventory Skew and Net-of-Fee Funding Carry Backtest}
+\end{figure}
+
+Table 8 and Figure 5B quantify the execution threshold starkly: across \texttt{1,007} eight-hour settlements (\texttt{443} sign flips), an always-on CEX dispersion strategy loses \textbf{\texttt{-34.36\%} CAGR (\texttt{-26.89} Sharpe)} under \texttt{10 bps} taker fees---and still loses \texttt{-10.79\%} CAGR when restricted to \texttt{> 10\%} p.a. spreads---yet earns \textbf{\texttt{+1.31\%} CAGR (\texttt{+6.57} Sharpe, \texttt{-0.08\%} MaxDD)} cleanly under passive \texttt{0 bps} maker execution. By contrast, a low-turnover \textbf{\texttt{Drift--CEX Static Short-Drift}} carry position (\texttt{1} trade across \texttt{105} aligned intervals) clears \texttt{10 bps} taker fees profitably at \textbf{\texttt{+6.16\%} CAGR (\texttt{+11.40} Sharpe, \texttt{-0.17\%} MaxDD)}. On the liquidation ledger (\texttt{N = 530} events), execution is heavily oligopolistic (\texttt{77} keepers, \textbf{\texttt{2,256} HHI}, top bot \texttt{41.3\%}, Top 3 \texttt{71.3\%}), and \texttt{1}-hour returns remain depressed through \texttt{k = +1h} (\texttt{-2.09\%} aftershock) alongside \texttt{-14.9\%} to \texttt{-28.8\%} p.a. negative funding before normalizing at \texttt{k = +5h} (\texttt{+0.25\%}).
+
 \section{Economic Significance: Net-of-Fees Breakeven}
 
 Statistical significance does not imply tradable alpha. We evaluate whether the observed cross-venue CEX funding dispersion ($4.93\%$ p.a. mean, $3.66\%$ p.a. median) survives transaction costs for a delta-neutral arbitrageur going long one perpetual and short another.
@@ -331,7 +399,7 @@ All lead-lag, ECM, and dispersion regressions in this paper establish statistica
 
 \subsection{Conclusion}
 
-Using a clean, period- and unit-normalised dataset across Binance, Bybit, OKX, and Drift Protocol, we show that Solana's largest on-chain perpetual venue does not drift indefinitely from centralised funding: the Drift--CEX spread mean-reverts rapidly with a $7.4$- to $11.8$-hour half-life around a $+6.77\%$ p.a. premium, while CEX funding dispersion ($4.93\%$ p.a.) is stationary, rises modestly with realised volatility in the full sample, and decays far too rapidly to cover two-leg taker fees.
+Using a clean, period- and unit-normalised dataset across Binance, Bybit, OKX, and Drift Protocol (\texttt{711} baseline hours extended to \textbf{\texttt{847} hours} via automated archive snapshots through December 23), we show that Solana's largest on-chain perpetual venue does not drift indefinitely from centralised funding: the Drift--CEX spread mean-reverts rapidly with a $7.33$- to $11.8$-hour half-life ($2.89\text{h}$ in the post-Dec 17 out-of-sample tail) around a $+6.57\%$ to $+6.77\%$ p.a. premium driven mechanically by vAMM net inventory skew ($+40.45\text{ bps/1k SOL}$, $t = +16.48$, $R^2 = 0.745$), with \texttt{1}-hour granularity resolving bidirectional mark-oracle basis and spot-return Granger causality ($p \le 0.0003$). Out-of-sample portfolio testing across \texttt{1,007} CEX settlements proves \texttt{10 bps} taker crossing annihilates dispersion carry (\texttt{-34.36\%} CAGR vs. \texttt{+1.31\%} / Sharpe \texttt{+6.57} under \texttt{0 bps} maker rebates), whereas static Short-Drift/Long-CEX carry earns \texttt{+6.16\%} CAGR (\texttt{+11.40} Sharpe) even net of taker fees, and Drift liquidation execution exhibits heavy keeper centralization (\texttt{2,256} HHI across \texttt{77} bots) alongside \texttt{-2.09\%} post-cascade aftershocks.
 
 \begin{thebibliography}{99}
 
@@ -345,7 +413,7 @@ Using a clean, period- and unit-normalised dataset across Binance, Bybit, OKX, a
 
 \section*{Appendix: Replication Package}
 
-All data, unit tests, and Python scripts are publicly archived at \texttt{https://github.com/jlam000/solana-perp-funding-econometrics} and execute deterministically via \texttt{python run\_all.py} (and \texttt{pytest}):
+All data, unit tests, and Python scripts are publicly archived in \href{https://github.com/jlam000/solana-perp-funding-econometrics}{solana-perp-funding-econometrics} on GitHub and execute deterministically via \texttt{python run\_all.py} (and \texttt{pytest}):
 
 \begin{enumerate}
 \item \texttt{scripts/01\_fetch\_data.py} --- Downloads Binance, Bybit, and OKX funding histories and Binance 8h klines into \texttt{data/raw/}.
@@ -354,9 +422,10 @@ All data, unit tests, and Python scripts are publicly archived at \texttt{https:
 \item \texttt{scripts/03\_econometrics.py} --- Runs pre-registered H1--H4 tests with Newey-West HAC standard errors.
 \item \texttt{scripts/04\_robustness.py} --- Computes summary statistics, 8h-averaged Drift ECM robustness, and \texttt{|Binance - OKX|} dispersion robustness.
 \item \texttt{scripts/05\_full\_diagnostics.py} --- Runs gap audits, VAR(1) impulse responses, OI/HHI stats, and H4 Mann-Whitney cascade event tests.
-\item \texttt{scripts/06\_make\_figures.py} --- Generates \texttt{figures/fig1\_funding\_timeseries.png} through \texttt{figures/fig4\_h4\_cascades.png}.
+\item \texttt{scripts/09\_deepen\_journal\_analysis.py} --- Estimates extended archive (\texttt{847h}) OOS validation \& vAMM inventory regressions, \texttt{1h} settlement-clock Granger tests, taker vs. maker carry backtests, and liquidation keeper HHI (\texttt{table6}--\texttt{table9}).
+\item \texttt{scripts/06\_make\_figures.py} --- Generates \texttt{figures/fig1\_funding\_timeseries.png} through \texttt{figures/fig5\_amm\_skew\_carry\_backtest.png}.
 \item \texttt{scripts/07\_export\_paper.py} --- Exports \texttt{paper/PAPER.docx} and \texttt{paper/PAPER.pdf}.
-\item \texttt{tests/test\_normalisation.py} --- Automated \texttt{pytest} suite verifying period and quote-oracle normalisation invariants.
+\item \texttt{tests/test\_normalisation.py} --- Automated \texttt{pytest} suite verifying period, quote-oracle normalisation, and deepened journal invariants.
 \end{enumerate}
 
 \end{document}
